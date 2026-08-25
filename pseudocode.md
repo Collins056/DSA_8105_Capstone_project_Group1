@@ -1,7 +1,7 @@
 ``` text
 START
 
-//Load data
+// Load data
 CREATE facility_records as a list containing all health facility records
 CREATE valid_records as an empty list
 CREATE invalid_records as an empty list
