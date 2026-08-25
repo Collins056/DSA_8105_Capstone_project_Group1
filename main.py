@@ -227,7 +227,6 @@ def view_dataset_summary(records, valid_records, invalid_records, analysis):
 
 
 def display_menu():
-    print("\n==================================")
     print(" HEALTH FACILITY DATA-QUALITY AUDITOR")
     print("==================================")
     print("1. View facility records")
