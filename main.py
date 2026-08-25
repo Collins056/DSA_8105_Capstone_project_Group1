@@ -12,10 +12,7 @@ import openpyxl
 
 DATA_FILE = Path(__file__).resolve().parent / "group_1.xlsx"
 
-
-# ---------------------------------------------------------------------------
-# 1. DATA LOADING  (Member 1)
-# ---------------------------------------------------------------------------
+#DATA LOADING
 def load_data(filepath, sheet_name=None):
     """Read the health-facility worksheet into a list of dictionaries."""
     workbook = openpyxl.load_workbook(filepath, data_only=True)
@@ -31,10 +28,8 @@ def load_data(filepath, sheet_name=None):
         records.append(record)
     return records
 
+# 2. VALIDATION 
 
-# ---------------------------------------------------------------------------
-# 2. VALIDATION  (Member 2)
-# ---------------------------------------------------------------------------
 def is_number(value):
     """True for int/float values, excluding booleans (bool is a subclass of int)."""
     return isinstance(value, (int, float)) and not isinstance(value, bool)
@@ -103,9 +98,8 @@ def view_invalid_records(invalid_records):
             print(f"    - {reason}")
 
 
-# ---------------------------------------------------------------------------
-# 3. COMPLETENESS ANALYSIS  (Member 3)
-# ---------------------------------------------------------------------------
+# 3. COMPLETENESS ANALYSIS 
+
 def calculate_completeness(record):
     """completeness = complete_records / expected_records * 100"""
     return (record["complete_records"] / record["expected_records"]) * 100
@@ -163,9 +157,8 @@ def analyse_facility_completeness(analysis):
     print(f"On-time submissions:  {on_time_count} of {len(analysis)}")
 
 
-# ---------------------------------------------------------------------------
-# 4. IMPROVEMENT REPORTING  (Vivian)
-# ---------------------------------------------------------------------------
+# 4. IMPROVEMENT REPORTING 
+
 def view_facility_records(valid_records):
     print("\n--- VALID FACILITY RECORDS ---")
     if not valid_records:
@@ -205,9 +198,8 @@ def find_facility(analysis, search_term):
     return matches
 
 
-# ---------------------------------------------------------------------------
-# 5. MENU SYSTEM, SUMMARY & INTEGRATION  (Cathrine)
-# ---------------------------------------------------------------------------
+# 5. MENU SYSTEM, SUMMARY & INTEGRATION 
+
 def view_dataset_summary(records, valid_records, invalid_records, analysis):
     print("\n--- DATASET SUMMARY ---")
     total = len(records)
