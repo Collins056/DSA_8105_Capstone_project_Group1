@@ -14,7 +14,7 @@ DATA_FILE = Path(__file__).resolve().parent / "group_1.xlsx"
 
 
 # ---------------------------------------------------------------------------
-# 1. DATA LOADING  (Member 1)
+# 1. DATA LOADING  (Vallary)
 # ---------------------------------------------------------------------------
 def load_data(filepath, sheet_name=None):
     """Read the health-facility worksheet into a list of dictionaries."""
@@ -33,7 +33,7 @@ def load_data(filepath, sheet_name=None):
 
 
 # ---------------------------------------------------------------------------
-# 2. VALIDATION  (Member 2)
+# 2. VALIDATION  (Collins)
 # ---------------------------------------------------------------------------
 def is_number(value):
     """True for int/float values, excluding booleans (bool is a subclass of int)."""
@@ -104,7 +104,7 @@ def view_invalid_records(invalid_records):
 
 
 # ---------------------------------------------------------------------------
-# 3. COMPLETENESS ANALYSIS  (Member 3)
+# 3. COMPLETENESS ANALYSIS  (Fridah)
 # ---------------------------------------------------------------------------
 def calculate_completeness(record):
     """completeness = complete_records / expected_records * 100"""
@@ -164,7 +164,7 @@ def analyse_facility_completeness(analysis):
 
 
 # ---------------------------------------------------------------------------
-# 4. IMPROVEMENT REPORTING  (Member 4)
+# 4. IMPROVEMENT REPORTING  (Vivian)
 # ---------------------------------------------------------------------------
 def view_facility_records(valid_records):
     print("\n--- VALID FACILITY RECORDS ---")
@@ -206,7 +206,7 @@ def find_facility(analysis, search_term):
 
 
 # ---------------------------------------------------------------------------
-# 5. MENU SYSTEM, SUMMARY & INTEGRATION  (Member 5)
+# 5. MENU SYSTEM, SUMMARY & INTEGRATION  (Cathrine)
 # ---------------------------------------------------------------------------
 def view_dataset_summary(records, valid_records, invalid_records, analysis):
     print("\n--- DATASET SUMMARY ---")
