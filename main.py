@@ -14,7 +14,7 @@ DATA_FILE = Path(__file__).resolve().parent / "group_1.xlsx"
 
 
 # ---------------------------------------------------------------------------
-# 1. DATA LOADING  (Member 1)
+# 1. DATA LOADING 
 # ---------------------------------------------------------------------------
 def load_data(filepath, sheet_name=None):
     """Read the health-facility worksheet into a list of dictionaries."""
