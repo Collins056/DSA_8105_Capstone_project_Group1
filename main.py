@@ -1,4 +1,4 @@
-"""
+""" 
 Health Facility Data-Quality Auditor
 MSc Fundamentals of Programming - Capstone Project 1
 
@@ -14,7 +14,7 @@ DATA_FILE = Path(__file__).resolve().parent / "group_1.xlsx"
 
 
 # ---------------------------------------------------------------------------
-# 1. DATA LOADING  (Vallary)
+# 1. DATA LOADING  (Member 1)
 # ---------------------------------------------------------------------------
 def load_data(filepath, sheet_name=None):
     """Read the health-facility worksheet into a list of dictionaries."""
@@ -33,7 +33,7 @@ def load_data(filepath, sheet_name=None):
 
 
 # ---------------------------------------------------------------------------
-# 2. VALIDATION  (Collins)
+# 2. VALIDATION  (Member 2)
 # ---------------------------------------------------------------------------
 def is_number(value):
     """True for int/float values, excluding booleans (bool is a subclass of int)."""
@@ -104,7 +104,7 @@ def view_invalid_records(invalid_records):
 
 
 # ---------------------------------------------------------------------------
-# 3. COMPLETENESS ANALYSIS  (Fridah)
+# 3. COMPLETENESS ANALYSIS  (Member 3)
 # ---------------------------------------------------------------------------
 def calculate_completeness(record):
     """completeness = complete_records / expected_records * 100"""
