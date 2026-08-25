@@ -1,3 +1,4 @@
+``` text
 START
 
 // Load data
@@ -18,6 +19,7 @@ SET highest_completeness = NONE
 SET lowest_completeness = NONE
 SET highest_facility = NONE
 SET lowest_facility = NONE
+
 
 // Validate and analyse each record
 FOR each record in facility_records
@@ -51,8 +53,12 @@ FOR each record in facility_records
         ADD "Error count cannot be negative" to errors
     END IF
 
-    IF expected_records is valid AND complete_records is valid AND complete_records > expected_records
+    IF expected_records is valid
+       AND complete_records is valid
+       AND complete_records > expected_records
+
         ADD "Complete records cannot exceed expected records" to errors
+
     END IF
 
     IF errors is NOT empty
@@ -69,9 +75,11 @@ FOR each record in facility_records
     IF completeness >= 90
         SET classification = "Excellent"
         INCREMENT excellent_count by 1
+
     ELSE IF completeness >= 75
         SET classification = "Satisfactory"
         INCREMENT satisfactory_count by 1
+
     ELSE
         SET classification = "Needs Improvement"
         INCREMENT needs_improvement_count by 1
@@ -84,14 +92,20 @@ FOR each record in facility_records
         INCREMENT on_time_count by 1
     END IF
 
-    IF highest_completeness is NONE OR completeness > highest_completeness
+    IF highest_completeness is NONE
+       OR completeness > highest_completeness
+
         SET highest_completeness = completeness
         SET highest_facility = facility_name
+
     END IF
 
-    IF lowest_completeness is NONE OR completeness < lowest_completeness
+    IF lowest_completeness is NONE
+       OR completeness < lowest_completeness
+
         SET lowest_completeness = completeness
         SET lowest_facility = facility_name
+
     END IF
 
 END FOR
@@ -100,12 +114,16 @@ END FOR
 // Menu functions
 
 FUNCTION view_facility_records()
+
     DISPLAY all valid facility records
     DISPLAY completeness
     DISPLAY classification
+
 END FUNCTION
 
+
 FUNCTION analyse_facility_completeness()
+
     DISPLAY "Excellent:", excellent_count
     DISPLAY "Satisfactory:", satisfactory_count
     DISPLAY "Needs Improvement:", needs_improvement_count
@@ -114,25 +132,38 @@ FUNCTION analyse_facility_completeness()
     DISPLAY "Lowest completeness facility:", lowest_facility
     DISPLAY "Lowest completeness:", lowest_completeness
     DISPLAY "On-time submissions:", on_time_count
+
 END FUNCTION
 
+
 FUNCTION view_facilities_requiring_improvement()
+
     FOR each record in valid_records
+
         IF classification = "Needs Improvement"
             DISPLAY facility details
             DISPLAY completeness
         END IF
+
     END FOR
+
 END FUNCTION
+
 
 FUNCTION view_invalid_records()
+
     FOR each item in invalid_records
+
         DISPLAY facility details
         DISPLAY rejection reason(s)
+
     END FOR
+
 END FUNCTION
 
+
 FUNCTION view_dataset_summary()
+
     DISPLAY "DATASET SUMMARY"
     DISPLAY "Total records:", total_records
     DISPLAY "Valid records:", valid_count
@@ -141,6 +172,7 @@ FUNCTION view_dataset_summary()
     DISPLAY "Satisfactory:", satisfactory_count
     DISPLAY "Needs Improvement:", needs_improvement_count
     DISPLAY "On-time submissions:", on_time_count
+
 END FUNCTION
 
 
@@ -148,7 +180,6 @@ END FUNCTION
 
 WHILE TRUE
 
-    DISPLAY "======================================"
     DISPLAY "HEALTH FACILITY DATA-QUALITY AUDITOR"
     DISPLAY "======================================"
     DISPLAY "1. View facility records"
@@ -163,21 +194,27 @@ WHILE TRUE
 
     IF user_choice = "1"
         CALL view_facility_records()
+
     ELSE IF user_choice = "2"
         CALL analyse_facility_completeness()
+
     ELSE IF user_choice = "3"
         CALL view_facilities_requiring_improvement()
+
     ELSE IF user_choice = "4"
         CALL view_invalid_records()
+
     ELSE IF user_choice = "5"
         CALL view_dataset_summary()
+
     ELSE IF user_choice = "6"
         DISPLAY "Program closed."
         BREAK
+
     ELSE
         DISPLAY "Invalid selection. Please try again."
     END IF
 
 END WHILE
 
-END
+END ```
